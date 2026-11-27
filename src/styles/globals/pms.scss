@@ -1,0 +1,79 @@
+// Design tokens for the project-management app (light + dark)
+:root {
+	--pms_bg: #f4f6fb;
+	--pms_surface: #ffffff;
+	--pms_surface_alt: #f8f9fc;
+	--pms_border: #e4e7ef;
+	--pms_text: #141a2e;
+	--pms_muted: #6b7289;
+	--pms_accent: #4f46e5;
+	--pms_accent_hover: #4338ca;
+	--pms_accent_soft: #eceafd;
+	--pms_on_accent: #ffffff;
+	--pms_success: #059669;
+	--pms_success_soft: #d9f5ea;
+	--pms_warning: #b45309;
+	--pms_warning_soft: #fdf0d3;
+	--pms_danger: #dc2626;
+	--pms_danger_soft: #fde4e4;
+	--pms_info: #0369a1;
+	--pms_info_soft: #dcf0fb;
+	--pms_neutral_soft: #eceef4;
+	--pms_overlay: rgba(15, 20, 40, 0.55);
+	--pms_shadow: 0 1px 2px rgba(20, 26, 46, 0.05), 0 4px 16px rgba(20, 26, 46, 0.06);
+	--pms_shadow_lg: 0 24px 60px rgba(20, 26, 46, 0.25);
+	--pms_radius: 12px;
+	--pms_radius_sm: 8px;
+	--pms_sidebar_w: 252px;
+}
+
+[data-theme="dark"] {
+	--pms_bg: #0e1220;
+	--pms_surface: #161b2e;
+	--pms_surface_alt: #1b2136;
+	--pms_border: #2a3150;
+	--pms_text: #e9ecf6;
+	--pms_muted: #9aa2bf;
+	--pms_accent: #7c74ff;
+	--pms_accent_hover: #968fff;
+	--pms_accent_soft: #26294d;
+	--pms_on_accent: #0e1220;
+	--pms_success: #34d399;
+	--pms_success_soft: #123a2f;
+	--pms_warning: #fbbf24;
+	--pms_warning_soft: #3d2f10;
+	--pms_danger: #f87171;
+	--pms_danger_soft: #3d1a1d;
+	--pms_info: #5bc0f0;
+	--pms_info_soft: #102c3d;
+	--pms_neutral_soft: #232a45;
+	--pms_overlay: rgba(0, 0, 0, 0.65);
+	--pms_shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+	--pms_shadow_lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.sr_only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+// Font-weight helpers used by the app components
+.text_400 {
+	font-weight: 400;
+}
+.text_500 {
+	font-weight: 500;
+}
+.text_600 {
+	font-weight: 600;
+}
+.text_700 {
+	font-weight: 700;
+}

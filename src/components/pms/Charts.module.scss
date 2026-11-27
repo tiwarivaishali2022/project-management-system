@@ -1,0 +1,113 @@
+@use "@/styles/helpers/helpers.scss" as *;
+
+.donut_wrap {
+	@extend %d_flex;
+	align-items: center;
+	gap: 24px;
+	flex-wrap: wrap;
+}
+.donut {
+	position: relative;
+	flex: none;
+	width: 160px;
+	height: 160px;
+}
+.donut_center {
+	position: absolute;
+	inset: 0;
+	@extend %f_c_aj_center;
+}
+.donut_label {
+	color: var(--pms_muted);
+}
+.ring_bg {
+	stroke: var(--pms_neutral_soft);
+}
+.legend {
+	list-style: none;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1;
+	min-width: 140px;
+}
+.legend_item {
+	@extend %d_flex;
+	align-items: center;
+	gap: 8px;
+}
+.legend_dot {
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+}
+.legend_value {
+	margin-left: auto;
+}
+
+// horizontal bars
+.hbars {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.hbar_head {
+	@extend %d_flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+.hbar_track {
+	height: 10px;
+	border-radius: 999px;
+	background: var(--pms_neutral_soft);
+	overflow: hidden;
+}
+.hbar_fill {
+	height: 100%;
+	border-radius: 999px;
+	transition: width 400ms ease;
+}
+
+// columns
+.columns {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	align-items: end;
+	gap: 12px;
+	height: 200px;
+	padding-top: 8px;
+}
+.column {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	height: 100%;
+	gap: 6px;
+	min-width: 0;
+}
+.column_bar {
+	width: 100%;
+	max-width: 44px;
+	min-height: 3px;
+	border-radius: 6px 6px 0 0;
+	background: var(--pms_accent);
+	transition: height 400ms ease;
+}
+.column_label {
+	color: var(--pms_muted);
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 100%;
+}
+.no_data {
+	padding: 24px 0;
+	text-align: center;
+	color: var(--pms_muted);
+}

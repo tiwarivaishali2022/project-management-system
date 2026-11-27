@@ -1,0 +1,62 @@
+$browser-prefixes: false !default;
+
+:root {
+	// Fonts
+	// --font-primary: "Poppins", sans-serif;
+	// --font-secondary: "Inter", sans-serif;
+
+	// Primary colors
+	--color_primary: #34498c;
+	--color_primary_700: #1f2c54;
+	--color_primary_400: #596ba2;
+	--color_primary_100: #cacfe3;
+	--color_primary_50: #dce0ee;
+
+	// Secondary colors
+	--color_secondary: #01815b;
+	--color_secondary_700: #014d37;
+	--color_secondary_600: #016749;
+	--color_secondary_400: #239a77;
+	--color_secondary_50: #e6fff7;
+
+	// Accent and feedback colors
+	--color_fresh_blue: #0076f0;
+	--color_pastel_lime: #d1d029;
+	--color_error: #d92d20;
+
+	//Background Colors
+	--color_background_sky: #ecf3fa;
+
+	//Text & border Colors
+	--color_ink: #1a1a1a;
+	--color_charcoal: #333333;
+	--color_graphite: #4c4c4c;
+	--color_slate: #666666;
+	--color_mist: #999999;
+	--color_line: #e5e5e5;
+
+	// Neutral colors
+	--color_black: #000000;
+	--color_white: #ffffff;
+
+	// Extras
+	--container_width: 100%;
+	--container_left_space: calc((100% - var(--container_width)) / 2);
+	--transition: ease all 300ms;
+
+	@media (min-width: 768px) and (max-width: 991px) {
+		--container_width: 750px;
+	}
+
+	@media (min-width: 992px) and (max-width: 1199px) {
+		--container_width: 970px;
+	}
+
+	@media (min-width: 1200px) {
+		--container_width: 1170px;
+	}
+
+	// @media (min-width: 1401px) {
+	//   --container_width: 1360px;
+	// }
+}

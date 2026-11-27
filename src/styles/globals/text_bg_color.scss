@@ -1,0 +1,20 @@
+$colors:
+	"primary", "primary_700", "primary_400", "primary_100", "primary_50",
+	"secondary", "secondary_700", "secondary_400", "secondary_600", "secondary_50",
+	"white", "black", "fresh_blue", "pastel_lime", "error", "background_sky",
+	"ink", "charcoal", "graphite", "slate", "mist", "line";
+
+@each $color, $color_text in $colors {
+	// Classes for Background colors
+	.bg_#{$color} {
+		background-color: var(--color_#{$color});
+		@if $color_text {
+			color: var(--color_#{$color_text});
+		}
+	}
+
+	// Classes for Text colors
+	.color_#{$color} {
+		color: var(--color_#{$color});
+	}
+}

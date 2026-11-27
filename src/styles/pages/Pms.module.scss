@@ -1,0 +1,342 @@
+@use "@/styles/helpers/helpers.scss" as *;
+
+// ---------- generic layout helpers ----------
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+.stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+	@include lg-down {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	@include xxs-down {
+		grid-template-columns: 1fr;
+	}
+}
+.two_col {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+	@include md-down {
+		grid-template-columns: 1fr;
+	}
+}
+.two_col_wide {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 20px;
+	@include lg-down {
+		grid-template-columns: 1fr;
+	}
+}
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 20px;
+}
+
+// ---------- stat tile ----------
+.stat {
+	@extend %d_flex;
+	align-items: center;
+	gap: 14px;
+}
+.stat_icon {
+	@extend %f_r_aj_center;
+	flex: none;
+	width: 46px;
+	height: 46px;
+	border-radius: 12px;
+	background: var(--pms_accent_soft);
+	color: var(--pms_accent);
+}
+.stat_success {
+	background: var(--pms_success_soft);
+	color: var(--pms_success);
+}
+.stat_warning {
+	background: var(--pms_warning_soft);
+	color: var(--pms_warning);
+}
+.stat_danger {
+	background: var(--pms_danger_soft);
+	color: var(--pms_danger);
+}
+.stat_label {
+	color: var(--pms_muted);
+}
+
+// ---------- lists ----------
+.list {
+	list-style: none;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+}
+.list_item {
+	@extend %d_flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--pms_border);
+	&:last-child {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+	&:first-child {
+		padding-top: 0;
+	}
+}
+.list_main {
+	flex: 1;
+	min-width: 0;
+}
+.list_progress {
+	width: 45%;
+	flex: none;
+	@include sm-down {
+		width: 40%;
+	}
+}
+.list_sub {
+	color: var(--pms_muted);
+}
+.truncate {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.danger_text {
+	color: var(--pms_danger);
+}
+.link {
+	color: var(--pms_accent);
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+// ---------- project card ----------
+.project_card {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	height: 100%;
+}
+.card_top {
+	@extend %d_flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+}
+.card_desc {
+	color: var(--pms_muted);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	min-height: calc(2 * 1.5em);
+}
+.card_meta {
+	@extend %d_flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+	color: var(--pms_muted);
+}
+.card_badges {
+	@extend %d_flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+.card_foot {
+	margin-top: auto;
+	@extend %d_flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 14px;
+	border-top: 1px solid var(--pms_border);
+}
+
+// ---------- member card ----------
+.member_card {
+	@extend %d_flex;
+	flex-direction: column;
+	gap: 14px;
+	height: 100%;
+}
+.member_top {
+	@extend %d_flex;
+	align-items: center;
+	gap: 14px;
+}
+.member_counts {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	text-align: center;
+	padding: 12px 0;
+	border-top: 1px solid var(--pms_border);
+	border-bottom: 1px solid var(--pms_border);
+}
+.member_counts span {
+	display: block;
+	color: var(--pms_muted);
+}
+
+// ---------- calendar ----------
+.cal_layout {
+	display: grid;
+	grid-template-columns: 1fr 320px;
+	gap: 20px;
+	@include lg-down {
+		grid-template-columns: 1fr;
+	}
+}
+.cal_head {
+	@extend %d_flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+	flex-wrap: wrap;
+}
+.cal_nav {
+	@extend %d_flex;
+	align-items: center;
+	gap: 6px;
+}
+.cal_grid {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	border-top: 1px solid var(--pms_border);
+	border-left: 1px solid var(--pms_border);
+}
+.cal_dow {
+	padding: 8px 4px;
+	text-align: center;
+	color: var(--pms_muted);
+	border-right: 1px solid var(--pms_border);
+	border-bottom: 1px solid var(--pms_border);
+	background: var(--pms_surface_alt);
+}
+.cal_day {
+	min-height: 92px;
+	padding: 6px;
+	text-align: left;
+	background: var(--pms_surface);
+	color: var(--pms_text);
+	border: 0;
+	border-right: 1px solid var(--pms_border);
+	border-bottom: 1px solid var(--pms_border);
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	font-family: inherit;
+	transition: var(--transition);
+	&:hover {
+		background: var(--pms_surface_alt);
+	}
+	&:focus-visible {
+		outline: 2px solid var(--pms_accent);
+		outline-offset: -2px;
+	}
+	@include sm-down {
+		min-height: 56px;
+		padding: 4px;
+	}
+}
+.cal_day_muted {
+	background: var(--pms_surface_alt);
+	color: var(--pms_muted);
+}
+.cal_day_selected {
+	box-shadow: inset 0 0 0 2px var(--pms_accent);
+}
+.cal_num {
+	@extend %f_r_aj_center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+}
+.cal_today {
+	background: var(--pms_accent);
+	color: var(--pms_on_accent);
+}
+.cal_chip {
+	display: block;
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: var(--pms_accent_soft);
+	color: var(--pms_accent);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	@include sm-down {
+		display: none;
+	}
+}
+.cal_chip_project {
+	background: var(--pms_warning_soft);
+	color: var(--pms_warning);
+}
+.cal_chip_done {
+	background: var(--pms_success_soft);
+	color: var(--pms_success);
+}
+.cal_chip_overdue {
+	background: var(--pms_danger_soft);
+	color: var(--pms_danger);
+}
+.cal_dots {
+	display: none;
+	gap: 3px;
+	@include sm-down {
+		display: flex;
+	}
+}
+.cal_dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--pms_accent);
+}
+.cal_more {
+	color: var(--pms_muted);
+	@include sm-down {
+		display: none;
+	}
+}
+
+// ---------- settings ----------
+.settings_form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 520px;
+}
+.theme_options {
+	@extend %d_flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+.data_actions {
+	@extend %d_flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.row_between {
+	@extend %d_flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}

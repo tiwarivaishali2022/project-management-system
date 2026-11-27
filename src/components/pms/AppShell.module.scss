@@ -1,0 +1,154 @@
+@use "@/styles/helpers/helpers.scss" as *;
+
+.app_shell {
+	min-height: 100dvh;
+	background: var(--pms_bg);
+	color: var(--pms_text);
+}
+
+// ---------- sidebar ----------
+.sidebar {
+	position: fixed;
+	inset: 0 auto 0 0;
+	z-index: 60;
+	width: var(--pms_sidebar_w);
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding: 20px 14px;
+	background: var(--pms_surface);
+	border-right: 1px solid var(--pms_border);
+	transition: transform 240ms ease;
+
+	@include md-down {
+		transform: translateX(-100%);
+	}
+}
+.sidebar_open {
+	transform: none;
+	box-shadow: var(--pms_shadow_lg);
+}
+.brand {
+	@extend %d_flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 8px;
+}
+.brand_mark {
+	@extend %f_r_aj_center;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: var(--pms_accent);
+	color: var(--pms_on_accent);
+}
+.nav {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.nav_link {
+	@extend %d_flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border-radius: var(--pms_radius_sm);
+	color: var(--pms_muted);
+	transition: var(--transition);
+
+	&:hover {
+		background: var(--pms_neutral_soft);
+		color: var(--pms_text);
+	}
+	&:focus-visible {
+		outline: 2px solid var(--pms_accent);
+	}
+}
+.nav_active {
+	background: var(--pms_accent_soft);
+	color: var(--pms_accent);
+	&:hover {
+		background: var(--pms_accent_soft);
+		color: var(--pms_accent);
+	}
+}
+.sidebar_foot {
+	margin-top: auto;
+	padding: 14px;
+	border-radius: var(--pms_radius);
+	background: var(--pms_surface_alt);
+	border: 1px solid var(--pms_border);
+	color: var(--pms_muted);
+}
+.backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	background: var(--pms_overlay);
+	display: none;
+	@include md-down {
+		display: block;
+	}
+}
+
+// ---------- main ----------
+.main {
+	margin-left: var(--pms_sidebar_w);
+	min-width: 0;
+	@include md-down {
+		margin-left: 0;
+	}
+}
+.header {
+	position: sticky;
+	top: 0;
+	z-index: 40;
+	@extend %d_flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 28px;
+	background: var(--pms_surface);
+	border-bottom: 1px solid var(--pms_border);
+	@include sm-down {
+		padding: 12px 16px;
+	}
+}
+.menu_btn {
+	display: none;
+	@include md-down {
+		display: flex;
+	}
+}
+.header_title {
+	flex: 1;
+	min-width: 0;
+}
+.user {
+	@extend %d_flex;
+	align-items: center;
+	gap: 10px;
+	padding-left: 8px;
+}
+.user_text {
+	display: flex;
+	flex-direction: column;
+	@include sm-down {
+		display: none;
+	}
+}
+.user_email {
+	color: var(--pms_muted);
+}
+.content {
+	padding: 28px;
+	max-width: 1400px;
+	margin: 0 auto;
+	@include sm-down {
+		padding: 20px 16px 32px;
+	}
+}
+.loading {
+	padding: 80px 0;
+	text-align: center;
+	color: var(--pms_muted);
+}

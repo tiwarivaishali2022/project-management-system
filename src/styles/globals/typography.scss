@@ -1,0 +1,129 @@
+@use "@/styles/helpers/mixins/media.scss" as *;
+
+// For default body copy font
+.fs_76 {
+	font-size: 76px;
+	line-height: 80px;
+
+	@include md-down {
+		font-size: 60px;
+		line-height: 66px;
+	}
+
+	@include sm-down {
+		font-size: 44px;
+		line-height: 50px;
+	}
+}
+.fs_60 {
+	font-size: 60px;
+	line-height: 66px;
+
+	@include md-down {
+		font-size: 48px;
+		line-height: 54px;
+	}
+
+	@include sm-down {
+		font-size: 36px;
+		line-height: 42px;
+	}
+}
+.fs_44 {
+	font-size: 44px;
+	line-height: 50px;
+
+	@include md-down {
+		font-size: 36px;
+		line-height: 42px;
+	}
+
+	@include sm-down {
+		font-size: 28px;
+		line-height: 34px;
+	}
+}
+.fs_32 {
+	font-size: 32px;
+	line-height: 40px;
+	@include md-down {
+		font-size: 28px;
+		line-height: 34px;
+	}
+	@include sm-down {
+		font-size: 24px;
+		line-height: 30px;
+	}
+}
+.fs_28 {
+	font-size: 28px;
+	line-height: 36px;
+}
+.fs_24 {
+	font-size: 24px;
+	line-height: 30px;
+	@include md-down {
+		font-size: 22px;
+		line-height: 28px;
+	}
+	@include sm-down {
+		font-size: 20px;
+		line-height: 26px;
+	}
+}
+.fs_20 {
+	font-size: 20px;
+	line-height: 26px;
+}
+.fs_18 {
+	font-size: 18px;
+	line-height: 26px;
+
+	@include sm-down {
+		font-size: 16px;
+		line-height: 24px;
+	}
+}
+.fs_16 {
+	font-size: 16px;
+	line-height: 24px;
+	@include sm-down {
+		font-size: 14px;
+		line-height: 22px;
+	}
+}
+.fs_14 {
+	font-size: 14px;
+	line-height: 22px;
+	@include sm-down {
+		font-size: 13px;
+		line-height: 20px;
+	}
+}
+.fs_12 {
+	font-size: 12px;
+	line-height: 18px;
+}
+
+// line heights
+$lineHeights: 1, 2, 3, 4, 5, 6, 7, 8, 9;
+
+@each $lineHeight in $lineHeights {
+	.lh_#{$lineHeight} {
+		line-height: 1 + ($lineHeight * 0.1);
+	}
+}
+.lh_double {
+	line-height: 2;
+}
+
+// //each loop for creating font weights ->
+// //.text_100, .text_200 .....
+// light, reg, med, semibold, bold, extrabold,black
+$sizes: 100, 200, 300, 400, 500, 600, 700, 800, 900;
+
+@each $size in $sizes {
+	.fw_#{$size} {
+		font-weight: $size;
+	}
+}
