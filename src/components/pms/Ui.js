@@ -244,7 +244,16 @@ function Shell({ label, error, hint, wide, required, htmlFor, children }) {
 }
 const ctl = (error) =>
 	`${styles.control} ${error ? styles.control_invalid : ""} fs_14`;
-export function TextField({ label, error, hint, wide, required, id, ...rest }) {
+export function TextField({
+	label,
+	error,
+	hint,
+	wide,
+	required,
+	id,
+	action,
+	...rest
+}) {
 	return (
 		<Shell
 			label={label}
@@ -254,13 +263,16 @@ export function TextField({ label, error, hint, wide, required, id, ...rest }) {
 			required={required}
 			htmlFor={id}
 		>
-			<input
-				id={id}
-				className={ctl(error)}
-				aria-invalid={!!error}
-				aria-describedby={error ? `${id}-err` : undefined}
-				{...rest}
-			/>
+			<span className={styles.control_wrap}>
+				<input
+					id={id}
+					className={`${ctl(error)} ${action ? styles.control_with_action : ""}`}
+					aria-invalid={!!error}
+					aria-describedby={error ? `${id}-err` : undefined}
+					{...rest}
+				/>
+				{action ? <span className={styles.control_action}>{action}</span> : null}
+			</span>
 		</Shell>
 	);
 }

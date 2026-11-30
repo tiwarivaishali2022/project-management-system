@@ -66,10 +66,10 @@
 }
 .nav_active {
 	background: var(--pms_accent_soft);
-	color: var(--pms_accent);
+	color: var(--pms_on_soft);
 	&:hover {
 		background: var(--pms_accent_soft);
-		color: var(--pms_accent);
+		color: var(--pms_on_soft);
 	}
 }
 .sidebar_foot {

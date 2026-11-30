@@ -35,14 +35,14 @@ export const priorityColors = {
 	urgent: "var(--pms_danger)",
 };
 export const memberColors = [
-	"#4f46e5",
-	"#0891b2",
-	"#db2777",
-	"#d97706",
+	"#111111",
+	"#404040",
+	"#a16207",
 	"#059669",
-	"#7c3aed",
-	"#dc2626",
-	"#2563eb",
+	"#be123c",
+	"#0f766e",
+	"#6b7280",
+	"#92400e",
 ];
 export const navItems = [
 	{ href: "/dashboard", label: "Dashboard", icon: "dashboard" },

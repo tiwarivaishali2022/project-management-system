@@ -2,10 +2,12 @@
 // MODULES //
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 // COMPONENTS //
 import Icon from "../../components/pms/Icon";
-import { Avatar, IconButton } from "../../components/pms/Ui";
+import { Avatar, Button, IconButton } from "../../components/pms/Ui";
+// UTILS //
+import { createClient } from "@/utils/supabase/client";
 // CONTEXT //
 import { useData } from "../../context/DataContext";
 // STYLES //
@@ -15,6 +17,7 @@ import { navItems } from "../../data/pmsConstants";
 /** AppShell Component: sidebar + header + content area */
 export default function AppShell({ children }) {
 	const pathname = usePathname();
+	const router = useRouter();
 	const [open, setOpen] = useState(false);
 	const { ready, error, settings, updateSettings, projects, tasks } = useData();
 	// Close the mobile drawer after navigating
@@ -28,6 +31,11 @@ export default function AppShell({ children }) {
 	const current = navItems.find(
 		(n) => pathname === n.href || pathname.startsWith(`${n.href}/`),
 	);
+	const signOut = async () => {
+		await createClient().auth.signOut();
+		router.replace("/login");
+		router.refresh();
+	};
 	const dark = settings.theme === "dark";
 	const openTasks = tasks.filter((t) => t.status !== "done").length;
 	return (
@@ -93,7 +101,7 @@ export default function AppShell({ children }) {
 								name: settings.userName || "User",
 								email: "",
 								role: "",
-								color: "#4f46e5",
+								color: "var(--pms_ink)",
 							}}
 						/>
 						<div className={styles.user_text}>
@@ -103,6 +111,9 @@ export default function AppShell({ children }) {
 							</span>
 						</div>
 					</div>
+					<Button variant="primary" onClick={signOut}>
+						Sign out
+					</Button>
 				</header>
 				<main className={styles.content}>
 					{error ? (

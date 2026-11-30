@@ -1,0 +1,65 @@
+@use "@/styles/helpers/helpers.scss" as *;
+
+.login_page {
+	min-height: 100dvh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px 16px;
+	background: var(--pms_bg);
+	color: var(--pms_text);
+}
+
+.login_card {
+	width: 100%;
+	max-width: 400px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 32px 28px;
+	background: var(--pms_surface);
+	border: 1px solid var(--pms_border);
+	border-radius: var(--pms_radius);
+	box-shadow: var(--pms_shadow);
+}
+
+.login_sub {
+	margin: 0;
+	color: var(--pms_muted);
+}
+
+.login_message {
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: var(--pms_radius_sm);
+	background: var(--pms_info_soft);
+	color: var(--pms_info);
+}
+
+.login_switch {
+	align-self: center;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	color: var(--pms_accent_text);
+
+	&:hover {
+		color: var(--pms_accent_text);
+		text-decoration: underline;
+	}
+}
+
+.login_or {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--pms_muted);
+
+	&::before,
+	&::after {
+		content: "";
+		flex: 1;
+		height: 1px;
+		background: var(--pms_border);
+	}
+}

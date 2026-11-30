@@ -1,15 +1,18 @@
 // Design tokens for the project-management app (light + dark)
 :root {
-	--pms_bg: #f4f6fb;
+	--pms_bg: #f0f0f0;
 	--pms_surface: #ffffff;
-	--pms_surface_alt: #f8f9fc;
-	--pms_border: #e4e7ef;
-	--pms_text: #141a2e;
-	--pms_muted: #6b7289;
-	--pms_accent: #4f46e5;
-	--pms_accent_hover: #4338ca;
-	--pms_accent_soft: #eceafd;
-	--pms_on_accent: #ffffff;
+	--pms_surface_alt: #f7f7f7;
+	--pms_border: #e0e0e0;
+	--pms_text: #111111;
+	--pms_muted: #5f5f5f;
+	--pms_accent: #ffee00;
+	--pms_accent_hover: #e6d600;
+	--pms_accent_soft: #111111;
+	--pms_on_soft: #ffee00;
+	--pms_ink: #111111;
+	--pms_on_accent: #000000;
+	--pms_accent_text: #000000;
 	--pms_success: #059669;
 	--pms_success_soft: #d9f5ea;
 	--pms_warning: #b45309;
@@ -18,7 +21,7 @@
 	--pms_danger_soft: #fde4e4;
 	--pms_info: #0369a1;
 	--pms_info_soft: #dcf0fb;
-	--pms_neutral_soft: #eceef4;
+	--pms_neutral_soft: #ececec;
 	--pms_overlay: rgba(15, 20, 40, 0.55);
 	--pms_shadow: 0 1px 2px rgba(20, 26, 46, 0.05), 0 4px 16px rgba(20, 26, 46, 0.06);
 	--pms_shadow_lg: 0 24px 60px rgba(20, 26, 46, 0.25);
@@ -28,16 +31,19 @@
 }
 
 [data-theme="dark"] {
-	--pms_bg: #0e1220;
-	--pms_surface: #161b2e;
-	--pms_surface_alt: #1b2136;
-	--pms_border: #2a3150;
-	--pms_text: #e9ecf6;
-	--pms_muted: #9aa2bf;
-	--pms_accent: #7c74ff;
-	--pms_accent_hover: #968fff;
-	--pms_accent_soft: #26294d;
-	--pms_on_accent: #0e1220;
+	--pms_bg: #0d0d0d;
+	--pms_surface: #171717;
+	--pms_surface_alt: #1e1e1e;
+	--pms_border: #2e2e2e;
+	--pms_text: #f5f5f5;
+	--pms_muted: #a3a3a3;
+	--pms_accent: #ffee00;
+	--pms_accent_hover: #fff35c;
+	--pms_accent_soft: #2b2800;
+	--pms_on_soft: #ffee00;
+	--pms_ink: #3a3a3a;
+	--pms_on_accent: #000000;
+	--pms_accent_text: #ffee00;
 	--pms_success: #34d399;
 	--pms_success_soft: #123a2f;
 	--pms_warning: #fbbf24;
@@ -46,7 +52,7 @@
 	--pms_danger_soft: #3d1a1d;
 	--pms_info: #5bc0f0;
 	--pms_info_soft: #102c3d;
-	--pms_neutral_soft: #232a45;
+	--pms_neutral_soft: #262626;
 	--pms_overlay: rgba(0, 0, 0, 0.65);
 	--pms_shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
 	--pms_shadow_lg: 0 24px 60px rgba(0, 0, 0, 0.6);

@@ -133,7 +133,7 @@
 }
 .tone_accent {
 	background: var(--pms_accent_soft);
-	color: var(--pms_accent);
+	color: var(--pms_on_soft);
 }
 
 // ---------- progress ----------
@@ -175,9 +175,11 @@
 .empty_title {
 	color: var(--pms_text);
 }
-.control_auto {
+// Doubled selector so it beats the later full-width .control rule
+.control.control_auto {
 	width: auto;
 	min-width: 140px;
+	flex: 0 0 auto;
 }
 .modal_form {
 	display: flex;
@@ -209,8 +211,8 @@
 }
 .search {
 	position: relative;
-	flex: 1 1 240px;
-	max-width: 360px;
+	// Full-width flex item so the filters wrap onto the row below it
+	flex: 1 0 100%;
 	svg {
 		position: absolute;
 		left: 12px;
@@ -221,6 +223,7 @@
 	}
 	input {
 		padding-left: 38px;
+		max-width: 360px;
 	}
 }
 
@@ -233,6 +236,20 @@
 }
 .label {
 	color: var(--pms_text);
+}
+.control_wrap {
+	position: relative;
+	display: block;
+}
+.control_with_action {
+	padding-right: 44px;
+}
+.control_action {
+	position: absolute;
+	top: 50%;
+	right: 6px;
+	transform: translateY(-50%);
+	display: flex;
 }
 .control {
 	width: 100%;
